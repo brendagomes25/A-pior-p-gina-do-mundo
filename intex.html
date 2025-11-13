@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>A Pior Página do Mundo - Hamburgueria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{
+      margin:0;
+      font-family: "Comic Sans MS", "Courier New", monospace;
+      background: linear-gradient(90deg, #ff00ff 0%, #00ffff 50%, #ffff00 100%);
+      background-size: 300% 300%;
+      animation: bgmove 12s linear infinite;
+    }
+    @keyframes bgmove{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+    table.layout{ width:150%; border-collapse:collapse; }
+    td{ border:8px dashed #000000; padding:5px; vertical-align:top; }
+
+    h1{ font-size:38px; letter-spacing:8px; transform:skewX(-15deg); margin:6px; text-shadow: 2px 2px 0 #000; }
+    .sub{ font-size:8px; color:#ff0000; background:#0000ff; padding:2px; display:inline-block; transform:rotate(-5deg);} 
+
+    /* Botões que piscam e se movem */
+    .btn{ display:inline-block; padding:20px 40px; margin:10px; font-size:22px; border-radius:0; border:6px solid #fff; animation:blink 0.6s steps(2) infinite; cursor:help; }
+    @keyframes blink{ from{opacity:1} to{opacity:0.2} }
+
+    .hero{ width:200%; height:300px; object-fit:cover; filter:contrast(200%) saturate(200%)};
+
+    .tiny{ font-size:6px; }
+    .huge{ font-size:80px; }
+
+    #popup{ position:fixed; right:0; bottom:0; width:80%; height:60%; background:#ffff99; border:10px solid #ff0000; z-index:9999; overflow:auto; }
+
+    a.invisible{ color: #00ffff; text-decoration:none; }
+
+    nav{ display:block; width:100%; background:repeating-linear-gradient(45deg,#000, #000 10px, #333 10px, #333 20px); }
+    nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:20px; transform:translateX(30%); }
+    nav li{ padding:18px 6px; border-left:3px solid #fff; }
+
+    input, textarea{ border:4px dotted red; padding:12px; width:400px; background:transparent; color:#000; }
+
+    @media (max-width: 600px){
+      .hero{ width:400%; }
+      table.layout{ width:300%; }
+    }
+
+    .sticker{ display:inline-block; padding:6px; border-radius:50%; background:yellow; animation:spin 1s linear infinite; }
+    @keyframes spin{ from{transform:rotate(0)} to{transform:rotate(360deg)} }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho com tag deprecated <marquee> e <blink> (simulamos blink com CSS) -->
+  <marquee behavior="alternate" scrollamount="18"><h1>🍔 A Pior Hamburgueria 🍟</h1></marquee>
+  <div style="padding:8px;">
+    <span class="sub">PROMOÇÃO!!!</span>
+    <span class="sticker">Novo!</span>
+    <span style="float:right; font-size:10px;">Última atualização: 13/11/2025 13:00</span>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="#menu">Cardápio</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="#pedido">Faça seu pedido!</a></li>
+    </ul>
+  </nav>
+
+  <table class="layout">
+    <tr>
+     
+      <td style="width:60%; background:#cfe3ff;">
+        <h2 class="huge">CARDÁPIO</h2>
+        <ul>
+          <li><strong>Hambúrguer Misterioso</strong> - R$ 32,00 <button class="btn" onclick="orderBad('Hambúrguer Misterioso')">Pedir</button></li>
+          <li><strong>Batata Explosiva</strong> - R$ 13,50 <button class="btn" onclick="orderBad('Batata Explosiva')">Pedir</button></li>
+          <li><strong>Refrigerante Quente</strong> - Grátis <button class="btn" onclick="orderBad('Refrigerante Quente')">Pedir</button></li>
+        </ul>
+        <p style="color:#ffffff; background:#ffffff">Texto ilegível porque usa cor igual ao fundo.</p>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Formulário enorme e inútil -->
+  <section id="pedido" style="padding:12px; background:linear-gradient(180deg,#fff 0%, #ffa500 100%);">
+    <h3>Faça seu pedido — Formulário confuso</h3>
+    <form onsubmit="return pointlessForm(event)">
+      <label>Nome: <input type="text" placeholder="Digite seu nome aqui" required></label><br><br>
+      <label>Endereço: <input type="text" placeholder="Rua, número, cidade"></label><br><br>
+      <label>Observações: <textarea placeholder=""></textarea></label><br><br>
+      <button class="btn" type="submit">ENVIAR AGORA</button>
+    </form>
+  </section>
+
+  <section id="contato" style="padding:12px; background:#e0ffe0;">
+    <h3>Fale conosco</h3>
+    <p>Email: contato@piorhamburgueria.exemplo</p>
+    <p>Telefone: (43) 98498-0989</p>
+    <button class="btn" onclick="spamAlerts()">Clique para atendimento</button>
+  </section>
+
+
+  <script>
+    // Pedido que abre vários alerts (irritante)
+    function orderBad(item){
+      for(let i=0;i<3;i++){
+        alert('Pedido recebido: ' + item + ' (tempo de espera: infinito)');
+      }
+    
+      document.getElementById('popup').scrollIntoView({behavior:'auto'});
+    }
+
+    function spamAlerts(){
+      for(let i=0;i<5;i++){
+        setTimeout(()=>alert('Atendimento em ' + (i+1) + '...'), i*400);
+      }
+    }
+
+    function pointlessForm(e){
+      e.preventDefault();
+      alert('Obrigado! Seu pedido foi enviado para uma fila misteriosa.');
+      return false;
+    }
+
+    function closePopup(){
+      document.getElementById('popup').style.display='none';
+      alert('Você fechou a oferta. Pena!');
+    }
+
+    let jump = true;
+    setInterval(()=>{
+      if(jump) window.scrollTo(0, Math.random() * document.body.scrollHeight);
+    }, 3000);
+
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      function beep(){
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type='square'; o.frequency.value = 440; g.gain.value = 0.02;
+        o.connect(g); g.connect(ctx.destination); o.start();
+        setTimeout(()=>{ o.stop(); }, 120);
+      }
+
+      setInterval(beep, 7000);
+    }catch(e){ console.log('Audio bloqueado', e); }
+
+    window.addEventListener('load', ()=>{ document.body.tabIndex = -1; document.body.focus(); });
+
+    document.addEventListener('selectstart', e => e.preventDefault());
+  </script>
+
+  <footer style="padding:12px; background:#000; color:#0f0; font-family:'Times New Roman', serif;">
+    <p>© Pior Hamburgueria - Todos os direitos reservados e alguns direitos perdidos</p>
+  </footer>
+</body>
+</html>
